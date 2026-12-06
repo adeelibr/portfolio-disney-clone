@@ -1,48 +1,44 @@
 "use client";
-import { useRouter } from "next/navigation";
-import * as z from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
 
-const formSchema = z.object({
-  input: z.string().min(2).max(50),
-});
+import { type FormEvent, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { Input } from "@/components/ui/input";
+import { startNavigation } from "@/lib/navigation";
 
 function SearchInput() {
   const router = useRouter();
+  const pathname = usePathname();
+  const [value, setValue] = useState("");
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      input: "",
-    },
-  });
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    const term = value.trim();
+    if (term.length < 2) return;
 
-    router.push(`/search/${values.input}`);
-    form.reset();
+    // Encode so terms with "/", "?", "#" or "%" reach the search page intact.
+    const href = `/search/${encodeURIComponent(term)}`;
+    // Searching the term already on screen doesn't change the route, so the
+    // progress bar would have nothing to stop it.
+    if (href !== pathname) startNavigation();
+    router.push(href);
+    setValue("");
   }
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        <FormField
-          control={form.control}
-          name="input"
-          render={({ field }) => (
-            <FormItem>
-              <FormControl>
-                <Input placeholder="Search .." {...field} autoComplete="off" />
-              </FormControl>
-            </FormItem>
-          )}
-        />
-      </form>
-    </Form>
+    <form onSubmit={onSubmit} role="search">
+      <Input
+        type="search"
+        placeholder="Search .."
+        aria-label="Search movies"
+        autoComplete="off"
+        minLength={2}
+        maxLength={50}
+        required
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+      />
+    </form>
   );
 }
 

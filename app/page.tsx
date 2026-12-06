@@ -7,12 +7,14 @@ import {
 } from "@/lib/getMovies";
 
 export default async function Home() {
-  const upcomingMovies = await getUpcomingMovies();
-  const topRatedMovies = await getTopRatedMovies();
-  const popularMovies = await getPopularMovies();
+  const [upcomingMovies, topRatedMovies, popularMovies] = await Promise.all([
+    getUpcomingMovies(),
+    getTopRatedMovies(),
+    getPopularMovies(),
+  ]);
 
   return (
-    <main className="">
+    <main>
       <CarouselBannerWrapper />
 
       <div className="flex flex-col space-y-2 xl:-mt-48">

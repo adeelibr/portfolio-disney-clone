@@ -7,12 +7,12 @@ import getImagePath from "@/lib/getImagePath";
 
 import { Movie } from "@/type";
 
-Autoplay.globalOptions = { delay: 8000 };
+const plugins = [Autoplay({ delay: 8000 })];
 
 function CarouselBanner({ movies }: { movies: Movie[] }) {
-  const [emblaRef] = useEmblaCarousel({ loop: true, duration: 100 }, [
-    Autoplay(),
-  ]);
+  const [emblaRef] = useEmblaCarousel({ loop: true, duration: 100 }, plugins);
+
+  if (movies.length === 0) return null;
 
   return (
     <div
@@ -20,14 +20,16 @@ function CarouselBanner({ movies }: { movies: Movie[] }) {
       ref={emblaRef}
     >
       <div className="flex">
-        {movies.map((movie) => (
+        {movies.map((movie, index) => (
           <div key={movie.id} className="flex-[0_0_100%] min-w-0 relative">
             <Image
-              key={movie.id}
               src={getImagePath(movie.backdrop_path, true)}
-              alt=""
-              width={1920}
-              height={1080}
+              alt={movie.title}
+              width={1280}
+              height={720}
+              className="w-full h-auto"
+              // The first slide is the largest image above the fold.
+              priority={index === 0}
             />
 
             <div className="hidden lg:inline absolute mt-0 top-0 pt-40 xl:pt-52 left-0 lg:mt-40 bg-transparent z-20 h-full w-full bg-gradient-to-r from-gray-900/90 via-transparent to-transparent p-10 space-y-5 text-white ">
