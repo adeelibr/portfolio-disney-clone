@@ -61,18 +61,15 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
+        // Indeterminate route-change bar (components/NavigationProgress.tsx).
+        progress: {
+          "0%": { transform: "translateX(-100%) scaleX(0.3)" },
+          "50%": { transform: "translateX(0%) scaleX(0.6)" },
+          "100%": { transform: "translateX(100%) scaleX(0.3)" },
         },
       },
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        progress: "progress 1.2s ease-in-out infinite",
       },
     },
   },

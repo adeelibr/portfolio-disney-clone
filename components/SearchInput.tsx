@@ -1,11 +1,13 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
+import { startNavigation } from "@/lib/navigation";
 
 function SearchInput() {
   const router = useRouter();
+  const pathname = usePathname();
   const [value, setValue] = useState("");
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -15,7 +17,11 @@ function SearchInput() {
     if (term.length < 2) return;
 
     // Encode so terms with "/", "?", "#" or "%" reach the search page intact.
-    router.push(`/search/${encodeURIComponent(term)}`);
+    const href = `/search/${encodeURIComponent(term)}`;
+    // Searching the term already on screen doesn't change the route, so the
+    // progress bar would have nothing to stop it.
+    if (href !== pathname) startNavigation();
+    router.push(href);
     setValue("");
   }
 
