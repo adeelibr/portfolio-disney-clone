@@ -8,36 +8,24 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Genres } from "@/type";
+import { getGenres } from "@/lib/getMovies";
 
 async function GenreDropDown() {
-  const url = "https://api.themoviedb.org/3/genre/movie/list?language=en";
+  const genres = await getGenres();
 
-  const options: RequestInit = {
-    method: "GET",
-    headers: {
-      accept: "application/json",
-      Authorization: `Bearer ${process.env.TMDB_API_KEY}`,
-    },
-    next: {
-      revalidate: 60 * 60 * 24,
-    },
-  };
-
-  const response = await fetch(url, options);
-  const data: Genres = await response.json();
+  if (genres.length === 0) return null;
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="text-black dark:text-white flex items-center justify-center ">
+      <DropdownMenuTrigger className="text-white flex items-center justify-center">
         Genre <ChevronDown className="ml-1" />
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>Select a genre</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {data.genres.map((genre) => (
-          <DropdownMenuItem key={genre.id}>
-            <Link href={`/genre/${genre.id}?genre=${genre.name}`}>
+        {genres.map((genre) => (
+          <DropdownMenuItem key={genre.id} asChild>
+            <Link href={`/genre/${genre.id}`} prefetch={false}>
               {genre.name}
             </Link>
           </DropdownMenuItem>
