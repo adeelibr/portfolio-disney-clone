@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import MoviesCarousel from "@/components/MoviesCarousel";
-import SuggestionsAI from "@/components/SuggestionsAI";
 import { getDiscoverMovies, getGenres } from "@/lib/getMovies";
 
 type GenrePageProps = {
   params: Promise<{ id: string }>;
 };
 
-// The heading and AI prompt use TMDB's own genre name, looked up by id,
+// The heading uses TMDB's own genre name, looked up by id,
 // instead of trusting a ?genre= query string.
 async function findGenre(id: string) {
   const genres = await getGenres();
@@ -34,7 +33,6 @@ async function GenrePage({ params }: GenrePageProps) {
     <div className="max-w-7xl mx-auto">
       <div className="flex flex-col space-y-4 mt-32">
         <h1 className="text-6xl font-bold px-10">Results for {genre.name}</h1>
-        <SuggestionsAI term={genre.name} />
         <MoviesCarousel title="Genre" movies={movies} isVertical />
       </div>
     </div>

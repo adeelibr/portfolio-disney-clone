@@ -1,16 +1,8 @@
 import CarouselBanner from "@/components/CarouselBanner";
 import { getDiscoverMovies } from "@/lib/getMovies";
 
-type CarouselBannerWrapperProps = {
-  id?: string;
-  keywords?: string;
-};
-
-async function CarouselBannerWrapper({
-  id,
-  keywords,
-}: CarouselBannerWrapperProps) {
-  const movies = await getDiscoverMovies(id, keywords);
+async function CarouselBannerWrapper() {
+  const movies = await getDiscoverMovies();
 
   return <CarouselBanner movies={movies} />;
 }

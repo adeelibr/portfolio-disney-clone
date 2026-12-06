@@ -58,12 +58,8 @@ export function getPopularMovies() {
   return fetchMovies("/movie/popular");
 }
 
-export function getDiscoverMovies(id?: string, keywords?: string) {
-  const params: Record<string, string> = {};
-  if (keywords) params.with_keywords = keywords;
-  if (id) params.with_genres = id;
-
-  return fetchMovies("/discover/movie", params);
+export function getDiscoverMovies(genreId?: string) {
+  return fetchMovies("/discover/movie", genreId ? { with_genres: genreId } : {});
 }
 
 export function getSearchedMovies(term: string) {

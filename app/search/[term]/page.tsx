@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import MoviesCarousel from "@/components/MoviesCarousel";
-import SuggestionsAI from "@/components/SuggestionsAI";
 import { getPopularMovies, getSearchedMovies } from "@/lib/getMovies";
 
 type SearchPageProps = {
@@ -40,7 +39,6 @@ async function SearchPage({ params }: SearchPageProps) {
         <h1 className="text-6xl font-bold px-10 break-words">
           Results for {term}
         </h1>
-        <SuggestionsAI term={term} />
         <MoviesCarousel title="Movies" movies={movies} isVertical />
         <MoviesCarousel title="You may also like" movies={popularMovies} />
       </div>
